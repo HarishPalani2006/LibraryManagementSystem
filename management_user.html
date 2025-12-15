@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Staff Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      background: #f4f7fb;
+      color: #333;
+    }
+    .sidebar {
+      width: 22%;
+      background-color: #1e3d59;
+      color: white;
+      padding: 25px;
+      height: 100vh;
+      position: fixed;
+      border-right: 3px solid #143047;
+    }
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: wheat;
+    }
+    .sidebar span {
+      display: block;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    .nav-section {
+      margin-top: 25px;
+    }
+    .nav-section a {
+      display: block;
+      color: #ddd;
+      margin: 12px 0;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 8px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .nav-section a:hover {
+      background: #295078;
+      color: #fff;
+    }
+    .main-content {
+      margin-left: 24%;
+      padding: 40px;
+      width: 76%;
+    }
+    h1 {
+      color: #1e3d59;
+      margin-bottom: 20px;
+    }
+    .section {
+      margin-bottom: 35px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+    .section h3 {
+      color: #1e3d59;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+    .task-list li, .notify-list li {
+      margin-bottom: 10px;
+      padding: 8px;
+      background: #f4f7fb;
+      border-left: 5px solid #1e3d59;
+      border-radius: 6px;
+      list-style: none;
+    }
+    .quick-actions button {
+      padding: 10px 16px;
+      background: #1e3d59;
+      border: none;
+      color: white;
+      font-size: 14px;
+      margin-right: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .quick-actions button:hover {
+      background: #143047;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Staff Profile</h2>
+    <b>
+      <span id="name"></span>
+      <span id="position"></span>
+      <span id="email"></span>
+    </b>
+
+    <div class="nav-section">
+      <a href="#profile">Profile</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#actions">Quick Actions</a>
+      <a href="http://localhost:8000/add">Add Books</a>
+      <a href="http://localhost:8000/updatef">Update Book Info </a>
+      <a href="http://localhost:8000/deletef">Remove Books</a>
+      <a href="http://localhost:8000/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <h1>Dashboard</h1>
+
+    <div class="section" id="profile">
+      <h3>Profile</h3>
+      <p><b>UserName:</b> <span id="name1"></span></p>
+      <p><b>Position:</b> <span id="position1"></span></p>
+      <p><b>Email:</b> <span id="email1"></span></p>
+    </div>
+
+    <div class="section" id="tasks">
+      <h3>Tasks</h3>
+      <ul class="task-list">
+        <li>Check newly added books</li>
+        <li>Verify pending book requests</li>
+        <li>Update database for issued books</li>
+      </ul>
+    </div>
+
+    <div class="section" id="notifications">
+      <h3>Notifications</h3>
+      <ul class="notify-list">
+        <li>2 new books were added today</li>
+        <li>3 users signed up this week</li>
+        <li>Database backup completed</li>
+      </ul>
+    </div>
+
+    <div class="section" id="actions">
+      <h3>Quick Actions</h3>
+      <div class="quick-actions">
+        <a href="http://localhost:8000/add"><button type="button">+ Add Book</button></a>
+        <a href="http://localhost:8000/deletef"><button type="button"> Remove Book</button></a>
+        <a href="http://localhost:8000/updatef"><button type="button"> Update Book</button></a>
+        <button onclick="alert('Checked issues!')">✔ Check Issues</button>
+        <a href="http://localhost:8000/download-excel"><button type="button">📊 Generate Report</button></a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function getCookie(name) {
+        const value = "; " + document.cookie;
+        const parts = value.split("; " + name + "=");
+        if (parts.length === 2) return parts.pop().split(";").shift();
+    }
+    function getCookie1(name) {
+        const value = "; " + document.cookie;
+        const parts = value.split("; " + name + "=");
+        if (parts.length === 2) return decodeURIComponent(parts.pop().split(";").shift());
+    }
+
+    const email = getCookie1("email");
+    const uname = getCookie("uname");
+    const position = getCookie("position");
+
+    if (email) {
+        document.getElementById("email").textContent = email;
+        document.getElementById("email1").textContent = email;
+    }
+    if (uname) {
+        document.getElementById("name").textContent = uname;
+        document.getElementById("name1").textContent = uname;
+    }
+    if (position) {
+        document.getElementById("position").textContent = position;
+        document.getElementById("position1").textContent = position;
+    }
+  </script>
+
+</body>
+</html>

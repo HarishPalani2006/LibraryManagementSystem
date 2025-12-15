@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Verify OTP</title>
+</head>
+<body>
+  <div>
+    <h2>Verify OTP</h2>
+    <form action="http://localhost:8000/verify-otp" method="post">
+      <input type="text" name="otp" placeholder="Enter OTP" required>
+      <button type="submit">Verify OTP</button>
+    </form>
+    <form action="http://localhost:8000/reset-otp" method="post">
+      <button type="submit">Reset OTP</button>
+    </form>
+  </div>
+</body>
+</html>

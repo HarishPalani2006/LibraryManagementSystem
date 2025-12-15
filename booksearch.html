@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    form {
+      margin-bottom: 20px;
+    }
+    .book-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 15px;
+      width: 300px;
+      display: inline-block;
+      vertical-align: top;
+      background-color: #f9f9f9;
+    }
+    img {
+      display: block;
+      margin-top: 10px;
+      max-width: 100px;
+      height: auto;
+    }
+    .borrow-btn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .borrow-btn:hover {
+      background-color: #357ae8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Search for a Book</h1>
+
+  <form id="searchForm">
+    <label for="stype">Search By:</label>
+    <select id="stype" name="stype">
+      <option value="bookname">Book Name</option>
+      <option value="author">Author</option>
+      <option value="group">Group</option>
+      <option value="Id">ID</option>
+    </select>
+    <input type="text" id="search" name="search" required>
+    <button type="submit">Search</button>
+  </form>
+
+  <hr>
+
+  <div id="results"></div>
+
+  <script>
+    async function fetchBooks(data) {
+      const response = await fetch('/bsearch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const html = await response.text();
+      document.getElementById('results').innerHTML = html;
+
+      document.querySelectorAll('.borrow-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const bookId = button.dataset.bookid;
+
+          const getCookie = (name) => {
+            const value = "; " + document.cookie;
+            const parts = value.split("; " + name + "=");
+            if (parts.length === 2) return parts.pop().split(";").shift();
+          };
+
+          const email = getCookie("email");
+
+          if (!email) {
+            alert("Please login first.");
+            window.location.href = "/login";
+            return;
+          }
+
+          // Redirect to borrow page with book ID and email prefilled
+          const borrowUrl = `/bor?Id=${bookId}&email=${email}`;
+          window.location.href = borrowUrl;
+        });
+      });
+    }
+
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const search = document.getElementById('search').value;
+      const stype = document.getElementById('stype').value;
+      fetchBooks({ search, stype });
+    });
+  </script>
+</body>
+</html>

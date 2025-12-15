@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f7f8fc;
+    }
+    h2 {
+      color: #222;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .book-container {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 12px;
+      width: 380px;
+      margin: auto;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .book-container:hover {
+      transform: translateY(-5px);
+    }
+    .book-container img {
+      margin-top: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .book-container img:hover {
+      transform: scale(1.08); /* slight zoom */
+    }
+    .btn-borrow {
+      display: inline-block; /* inline-block for proper sizing */
+      margin: 20px auto 0;  /* centers horizontally inside parent */
+      padding: 12px 30px;   /* enough padding for better look */
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      text-decoration: none; /* remove underline for <a> */
+    }
+    .btn-borrow:hover {
+      background: linear-gradient(135deg, #45a049, #1b5e20);
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+  <h2>Book Details</h2>
+  <div class="book-container">
+    <p><strong>ID:</strong> {{Id}}</p>
+    <p><strong>Book Name:</strong> {{bookname}}</p>
+    <p><strong>Author:</strong> {{author}}</p>
+    <p><strong>Group:</strong> {{group}}</p>
+    <p><strong>Available:</strong> {{avai}}</p>
+    {{imgTag}}
+
+    <!-- Borrow Button -->
+     <br><br>
+    <a href="#" class="btn-borrow" data-bookid="{{Id}}">Borrow</a>
+  </div>
+
+  
+<script>
+  document.querySelector(".btn-borrow").addEventListener("click", () => {
+    const bookId = document.querySelector(".btn-borrow").dataset.bookid;
+
+    // Helper to read cookies
+    const getCookie = (name) => {
+      const value = "; " + document.cookie;
+      const parts = value.split("; " + name + "=");
+      if (parts.length === 2) return parts.pop().split(";").shift();
+    };
+
+    const email = getCookie("email");
+
+    if (!email) {
+      alert("Please login first!");
+      window.location.href = "/login";
+      return;
+    }
+
+    // ✅ Redirect to borrow.html with email + bookId in query params
+    window.location.href = `/bor?Id=${encodeURIComponent(bookId)}&email=${encodeURIComponent(email)}`;
+  });
+</script>
+
+
+  </script>
+</body>
+</html>

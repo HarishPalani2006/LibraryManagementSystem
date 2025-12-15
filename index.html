@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrolling Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        .carousel-item {
+            height: 400px;
+            background-color: #777;
+            color: white;
+            text-align: center;
+        }
+        .carousel img {
+            max-height: 100%;
+            width: auto;
+        }
+        .search-bar {
+            margin: 20px 0;
+        }
+        .search-bar input, .search-bar select {
+            width: 100%;
+            padding: 10px;
+        }
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .box {
+            width: 23%;
+            padding: 50px;
+            background: #f7f7f7;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .box img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease; 
+        }
+
+        .box img:hover {
+            transform: scale(1.1); 
+        }
+        
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Carousel Section -->
+    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="lib_3.jpeg" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <a class="nav-link" href="#About">
+                        <h5>Welcome to Our Site</h5>
+                        <p>Explore our amazing collection of books and authors.</p>
+                    </a>
+                    
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="lib_1.jpeg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="lib_2.jpeg" class="d-block w-100" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Navbar Section -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Book Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://localhost:8000/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://localhost:8000/signup">Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#About">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar Section -->
+    <div class="search-bar container">
+        <form action="http://localhost:8000/bsearch" method="POST">
+            <div class="row">
+                <div class="col-md-7">
+                    <input type="text" id="search" name="search" class="form-control" placeholder="Search..." required>
+                </div>
+                <div class="col-md-4">
+                    <select id="stype" name="stype" class="form-select" required>
+                        <option disabled selected>Select Search Type</option>
+                        <option value="author">Author</option>
+                        <option value="bookname">Book Name</option>
+                        <option value="Id">ID</option>
+                        <option value="group">Group Name</option>
+                    </select>
+                </div> 
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Boxes Section -->
+    <div class="box-container container">
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=005">
+                <img src="Nature_Did_It_First_Pin.jpg" alt="Book">
+                <h5>Nature Did It First - Engineering Through Biomimicry</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=003">
+                <img src="9781662660214.jpg" alt="Book">
+                <h5>The Poetry of Car Mechanics</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=006">
+                <img src="71dzSLlS7+L._SY466_.jpg" alt="Book">
+                <h5>Engineering Stories</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=001">
+                <img src="pi.jpg" alt="Book">
+                <h5>life of pi</h5>
+            </a>
+        </div>
+    </div>
+    <div class="box-container container">
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=007">
+                <img src="71G4ZiUnwuL._UF1000,1000_QL80_.jpg" alt="Book">
+                <h5>A Textbook of Engineering Drawing</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=002">
+                <img src="9781630570521.jpg" alt="Book">
+                <h5>Engineering Graphics Essentials</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=009">
+                <img src="bo.jpg" alt="Book">
+                <h5>Biology</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=010">
+                <img src="in.jpg" alt="Book">
+                <h5>India: A History</h5>
+            </a>
+        </div>
+    </div>
+    <div class="box-container container">
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=012">
+                <img src="51lOZMoRmIL._UF1000,1000_QL80_.jpg" alt="Book">
+                <h5>Engineering Mathematics by Example</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=011">
+                <img src="ho.jpg" alt="Book">
+                <h5>World History: Modern</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=013">
+                <img src="maths_1.jpg" alt="Book">
+                <h5>Mathematics 10</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=014">
+                <img src="ulaby-textbooks-2.jpg" alt="Book">
+                <h5>Circuit Analysis and Design</h5>
+            </a>
+        </div>
+    </div>
+    <div class="box-container container">
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=015">
+                <img src="images.jpg" alt="Book">
+                <h5>Wings of Fire: The Dragonet Prophecy</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=016">
+                <img src="Scienceverse.jpg" alt="Book">
+                <h5>Science Verse</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=008">
+                <img src="mm.jpg" alt="Book">
+                <h5>Of Mice and Men</h5>
+            </a>
+        </div>
+        <div class="box">
+            <a href="http://localhost:8000/click?Id=004">
+                <img src="fri.jpg" alt="Book">
+                <h5>A Man Called Ove (Fredrik Backman - My Friends)</h5>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="About">
+        <p>About Us: We provide a variety of books and resources for book enthusiasts. Explore our site and discover new favorites!</p>
+    </footer>
+
+</body>
+</html>

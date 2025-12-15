@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image:url(istockphoto-949118068-612x612.webp) ;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sign-up-container {
+            background-color: rgb(255, 255, 255);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+       
+
+        .input-field {
+            width: 100%;
+            background-color: rgb(248, 225, 194);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .input-field:hover {
+            background-color: #45a049;
+        }
+
+        .radio-group {
+            margin: 10px 10px;
+        }
+
+        .radio-group label {
+            margin-right: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+           
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+        #status {
+            color: green;
+            font-weight: bold;
+        }
+
+        
+
+        .login-link{
+            text-decoration: none;
+            color: #007BFF;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="sign-up-container">
+        <h2>Sign Up</h2>
+        <span id="status"></span>
+        <form action="http://localhost:8000/save" method="POST">
+            <!-- Username -->
+            <input type="text" class="input-field" name="username" placeholder="Username" autocomplete="off" required>
+
+            <!-- Email -->
+            <input type="email" class="input-field" name="email" placeholder="Email" autocomplete="off" required>
+
+            <!-- Password -->
+            <input type="password" class="input-field" name="password" placeholder="Password" autocomplete="off" required>
+
+            <!-- Position Radio Buttons -->
+            <div class="radio-group" aria-required="true">
+                <label><input type="radio" name="position" value="Student">Student</label>
+                <label><input type="radio" name="position" value="Staff">Staff</label>
+                 </div>
+                
+            <!-- Sign Up Button -->
+            <button type="submit" class="btn">Sign Up</button>
+           
+                <a href="http://localhost:8000/login" class="login-link">Go to login</a> <b>|</b>
+            <a href="http://localhost:8000/" class="login-link">Home</a> 
+        </form>
+        </div>
+        <script>
+            function getCookie(name) {
+                const value = "; " + document.cookie;
+                const parts = value.split("; " + name + "=");
+                if (parts.length === 2) return parts.pop().split(";").shift();
+            }
+        
+            const status = getCookie("status"); // <-- fix here
+            if (status) {
+                document.getElementById("status").textContent = status;
+                document.cookie = "status=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            }
+        </script>
+        
+        </body>
+        </html>

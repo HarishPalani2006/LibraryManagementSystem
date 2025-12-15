@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Book</title>
+</head>
+<body>
+  <h2>Update Book</h2>
+  <form action="/bupdate" method="POST" enctype="multipart/form-data">
+    <label>Book ID:</label><br>
+    <input type="text" name="Id" required><br><br>
+
+    <label>Book Name:</label><br>
+    <input type="text" name="bookname" required><br><br>
+
+    <label>Author:</label><br>
+    <input type="text" name="author"><br><br>
+
+    <label>Group:</label><br>
+    <input type="text" name="group"><br><br>
+
+    <label>Available:</label><br>
+    <select name="avai">
+      <option value="true">Yes</option>
+      <option value="false">No</option>
+    </select><br><br>
+
+    <label>Book Image (optional):</label><br>
+    <input type="file" name="image" accept="image/*"><br><br>
+
+    <button type="submit">Update Book</button>
+  </form>
+</body>
+</html>

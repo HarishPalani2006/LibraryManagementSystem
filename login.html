@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image:url(istockphoto-949118068-612x612.webp) ;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background-color: rgb(255, 255, 255);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+       
+
+        .input-field {
+            width: 100%;
+            background-color: rgb(248, 225, 194);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .input-field:hover {
+            background-color: #45a049;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+           
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        
+
+        .home{
+            text-decoration: none;
+            color: #007BFF;
+        }
+
+        .home:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="http://localhost:8000/show" method="post">
+           
+           
+            <input type="email" class="input-field" name="email" placeholder="Email" required>
+
+            <input type="password" class="input-field" name="password" placeholder="Password" required>
+
+            <a href="http://localhost:8000/forgot" class="home">forget password</a>
+
+            <br><br>
+            <button type="submit" class="btn">Login</button>
+            <a href="http://localhost:8000/" class="home">Home</a> 
+        </form>
