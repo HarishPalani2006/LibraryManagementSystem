@@ -4,99 +4,99 @@ A full-stack Library Management System built using Node.js, Express, and MongoDB
 
 🚀 Tech Stack
 
-Frontend: HTML, CSS, Bootstrap
-
-Backend: Node.js, Express.js
-
-Database: MongoDB (Mongoose ODM)
-
-Authentication: Session-based with role management
+    Frontend: HTML, CSS, Bootstrap
+    
+    Backend: Node.js, Express.js
+    
+    Database: MongoDB (Mongoose ODM)
+    
+    Authentication: Session-based with role management
 
 ✨ Key Features
-👥 User Management
+  👥 User Management
 
-User registration and login
+    User registration and login
+    
+    Session management
+    
+    Password reset functionality
+    
+    Role-based access control (Staff/Admin & Regular Users)
 
-Session management
+  📖 Book Management
 
-Password reset functionality
+    Add, update, delete, and view books
+    
+    Upload book cover images
+    
+    Search books by:
+    
+    Book name
+    
+    Author
+    
+    Book ID
+    
+    Category/Group
+    
+    Track book availability status
 
-Role-based access control (Staff/Admin & Regular Users)
+  🖥️ User Interface
 
-📖 Book Management
+    Responsive, mobile-friendly design using Bootstrap
+    
+    Interactive carousel for featured books
+    
+    Separate dashboards for users and admin
+    
+    Clean and user-friendly navigation
 
-Add, update, delete, and view books
+  ⚙️ Technical Highlights
 
-Upload book cover images
+    RESTful API architecture
+    
+    MongoDB integration with Mongoose
+    
+    File uploads using Multer
+    
+    Secure session handling
+    
+    Client-side form validation
+    
+    Protected routes for admin operations
 
-Search books by:
+  🗄️ Database Schema
 
-Book name
+    Users Collection
+    
+    username
+    
+    email (unique)
+    
+    password (hashed)
+    
+    position (role)
+    
+    Books Collection
+    
+    book ID (unique)
+    
+    book name
+    
+    author
+    
+    category/group
+    
+    availability status
+    
+    cover image
 
-Author
+  🔐 Security Features
 
-Book ID
-
-Category/Group
-
-Track book availability status
-
-🖥️ User Interface
-
-Responsive, mobile-friendly design using Bootstrap
-
-Interactive carousel for featured books
-
-Separate dashboards for users and admin
-
-Clean and user-friendly navigation
-
-⚙️ Technical Highlights
-
-RESTful API architecture
-
-MongoDB integration with Mongoose
-
-File uploads using Multer
-
-Secure session handling
-
-Client-side form validation
-
-Protected routes for admin operations
-
-🗄️ Database Schema
-
-Users Collection
-
-username
-
-email (unique)
-
-password (hashed)
-
-position (role)
-
-Books Collection
-
-book ID (unique)
-
-book name
-
-author
-
-category/group
-
-availability status
-
-cover image
-
-🔐 Security Features
-
-Session-based authentication
-
-Secure password hashing
-
-Input validation
-
-Role-based route protection
+    Session-based authentication
+    
+    Secure password hashing
+    
+    Input validation
+    
+    Role-based route protection
